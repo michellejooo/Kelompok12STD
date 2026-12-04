@@ -1,6 +1,7 @@
 
 #include "fakultas.h"
 #include <iostream>
+#include <iomanip>
 #include <new>
 using namespace std;
 
@@ -20,7 +21,6 @@ bool isEmpty(ListParent L) {
 // OPERASI PARENT
 // ==============================
 
-// Insert Jurusan
 void insertJurusan(ListParent &L, string jurusan) {
     adrParent P = nullptr;
     findJurusan(L, jurusan, P);
@@ -56,7 +56,6 @@ void insertJurusan(ListParent &L, string jurusan) {
     }
 }
 
-// Delete Jurusan
 void deleteJurusan(ListParent &L, string jurusan) {
     adrParent P = nullptr;
     findJurusan(L, jurusan, P);
@@ -92,7 +91,6 @@ void deleteJurusan(ListParent &L, string jurusan) {
     }
 }
 
-// Find Jurusan
 void findJurusan(ListParent L, string jurusan, adrParent &P) {
     P = L.first;
 
@@ -101,7 +99,6 @@ void findJurusan(ListParent L, string jurusan, adrParent &P) {
     }
 }
 
-// Show Jurusan
 void showJurusan(ListParent L) {
     if (isEmpty(L)) {
         cout << "Belum ada data jurusan." << endl;
@@ -123,7 +120,6 @@ void showJurusan(ListParent L) {
 // OPERASI CHILD
 // ==============================
 
-// Insert Mata Kuliah
 void insertMatkul(ListParent &L, string jurusan, string matkul) {
     adrParent P = nullptr;
     findJurusan(L, jurusan, P);
@@ -165,7 +161,6 @@ void insertMatkul(ListParent &L, string jurusan, string matkul) {
     }
 }
 
-// Delete Mata Kuliah
 void deleteMatkul(ListParent &L, string jurusan, string matkul) {
     adrParent P = nullptr;
     findJurusan(L, jurusan, P);
@@ -199,7 +194,6 @@ void deleteMatkul(ListParent &L, string jurusan, string matkul) {
     }
 }
 
-// Find Mata Kuliah
 void findMatkul(adrParent P, string matkul, adrChild &C) {
     C = nullptr;
 
@@ -212,7 +206,6 @@ void findMatkul(adrParent P, string matkul, adrChild &C) {
     }
 }
 
-// Show Mata Kuliah
 void showMatkul(ListParent L, string jurusan) {
     adrParent P = nullptr;
     findJurusan(L, jurusan, P);
@@ -224,7 +217,8 @@ void showMatkul(ListParent L, string jurusan) {
     } else {
         adrChild C = P->firstChild;
 
-        cout << "\nMata kuliah jurusan " << P->namaJurusan << ":" << endl;
+        cout << "\nMata kuliah jurusan "
+             << P->namaJurusan << ":" << endl;
 
         while (C != nullptr) {
             cout << "- " << C->namaMatkul << endl;
@@ -237,7 +231,6 @@ void showMatkul(ListParent L, string jurusan) {
 // OPERASI RELASI
 // ==============================
 
-// Find Relasi
 bool findRelasi(ListParent L, string jurusan, string matkul) {
     adrParent P = nullptr;
     adrChild C = nullptr;
@@ -256,12 +249,10 @@ bool findRelasi(ListParent L, string jurusan, string matkul) {
     return found;
 }
 
-// Menampilkan Mata Kuliah dari Jurusan
 void showMatkulFromJurusan(ListParent L, string jurusan) {
     showMatkul(L, jurusan);
 }
 
-// Menampilkan Jurusan dari Mata Kuliah
 void showJurusanFromMatkul(ListParent L, string matkul) {
     if (isEmpty(L)) {
         cout << "Belum ada data jurusan." << endl;
@@ -290,12 +281,10 @@ void showJurusanFromMatkul(ListParent L, string matkul) {
     }
 }
 
-// Menampilkan seluruh Jurusan beserta Mata Kuliah
 void showAllJurusanMatkul(ListParent L) {
     showAll(L);
 }
 
-// Menampilkan seluruh Mata Kuliah beserta Jurusan
 void showAllMatkulJurusan(ListParent L) {
     if (isEmpty(L)) {
         cout << "Belum ada data jurusan." << endl;
@@ -319,7 +308,6 @@ void showAllMatkulJurusan(ListParent L) {
     }
 }
 
-// Print All
 void showAll(ListParent L) {
     if (isEmpty(L)) {
         cout << "Data jurusan masih kosong." << endl;
@@ -354,14 +342,15 @@ void showAll(ListParent L) {
 // PERHITUNGAN
 // ==============================
 
-// Menghitung jumlah Child dari Parent
 int countChildFromParent(ListParent L, string jurusan) {
     int total = 0;
     adrParent P = nullptr;
 
     findJurusan(L, jurusan, P);
 
-    if (P != nullptr) {
+    if (P == nullptr) {
+        total = -1;
+    } else {
         adrChild C = P->firstChild;
 
         while (C != nullptr) {
@@ -373,7 +362,6 @@ int countChildFromParent(ListParent L, string jurusan) {
     return total;
 }
 
-// Menghitung jumlah Parent yang memiliki Child tertentu
 int countParentFromChild(ListParent L, string matkul) {
     int total = 0;
     adrParent P = L.first;
@@ -392,15 +380,12 @@ int countParentFromChild(ListParent L, string matkul) {
     return total;
 }
 
-// Menghitung Mata Kuliah tanpa Parent
 int countMatkulNoParent(ListParent L) {
-    // Dalam struktur List to List,
+    // Dalam model List-to-List,
     // Child selalu berada di dalam Parent.
-    // Jadi tidak ada Child tanpa Parent.
     return 0;
 }
 
-// Menghitung Jurusan tanpa Child
 int countJurusanNoChild(ListParent L) {
     int total = 0;
     adrParent P = L.first;
@@ -417,6 +402,114 @@ int countJurusanNoChild(ListParent L) {
 }
 
 // ==============================
+// STATISTIK
+// ==============================
+
+void showStatistik(ListParent L) {
+    if (isEmpty(L)) {
+        cout << "\nData masih kosong. Statistik belum tersedia." << endl;
+    } else {
+        adrParent P = L.first;
+        adrParent PMax = L.first;
+        adrParent PMin = L.first;
+
+        int totalJurusan = 0;
+        int totalMatkul = 0;
+        int jumlahMatkul = 0;
+        int maxMatkul = -1;
+        int minMatkul = -1;
+
+        // Menghitung total Parent dan Child
+        while (P != nullptr) {
+            totalJurusan++;
+
+            jumlahMatkul = countChildFromParent(L, P->namaJurusan);
+            totalMatkul = totalMatkul + jumlahMatkul;
+
+            if (jumlahMatkul > maxMatkul) {
+                maxMatkul = jumlahMatkul;
+                PMax = P;
+            }
+
+            if (minMatkul == -1 || jumlahMatkul < minMatkul) {
+                minMatkul = jumlahMatkul;
+                PMin = P;
+            }
+
+            P = P->next;
+        }
+
+        // Menghitung rata-rata
+        double rataRata = (double) totalMatkul / totalJurusan;
+
+        // Mencari mata kuliah yang dimiliki paling banyak jurusan
+        P = L.first;
+
+        string matkulTerbanyak = "";
+        int maxPemilik = 0;
+
+        while (P != nullptr) {
+            adrChild C = P->firstChild;
+
+            while (C != nullptr) {
+                int jumlahPemilik =
+                    countParentFromChild(L, C->namaMatkul);
+
+                if (jumlahPemilik > maxPemilik) {
+                    maxPemilik = jumlahPemilik;
+                    matkulTerbanyak = C->namaMatkul;
+                }
+
+                C = C->next;
+            }
+
+            P = P->next;
+        }
+
+        // Menampilkan statistik
+        cout << "\n============================================" << endl;
+        cout << "             STATISTIK SISTEM" << endl;
+        cout << "============================================" << endl;
+
+        cout << "Total Jurusan              : "
+             << totalJurusan << endl;
+
+        cout << "Total Mata Kuliah          : "
+             << totalMatkul << endl;
+
+        cout << fixed << setprecision(2);
+
+        cout << "Rata-rata Mata Kuliah      : "
+             << rataRata << endl;
+
+        cout << "Jurusan Terbanyak          : "
+             << PMax->namaJurusan
+             << " (" << maxMatkul << " mata kuliah)" << endl;
+
+        cout << "Jurusan Tersedikit         : "
+             << PMin->namaJurusan
+             << " (" << minMatkul << " mata kuliah)" << endl;
+
+        cout << "Jurusan Tanpa Mata Kuliah  : "
+             << countJurusanNoChild(L) << endl;
+
+        if (maxPemilik > 0) {
+            cout << "Mata Kuliah Paling Banyak Dimiliki : "
+                 << matkulTerbanyak
+                 << " (" << maxPemilik << " jurusan)" << endl;
+        } else {
+            cout << "Mata Kuliah Paling Banyak Dimiliki : "
+                 << "Belum ada mata kuliah" << endl;
+        }
+
+        cout << "Mata Kuliah Tanpa Jurusan  : "
+             << countMatkulNoParent(L) << endl;
+
+        cout << "============================================" << endl;
+    }
+}
+
+// ==============================
 // EDIT RELASI
 // ==============================
 
@@ -426,34 +519,41 @@ void editRelasi(ListParent &L,
                 string newJurusan,
                 string newMatkul) {
 
-    adrParent POld = nullptr;
-    adrParent PNew = nullptr;
+    DataJurusan P;
+    DataMatkul Matkul;
+
+    P.Old = nullptr;
+    P.New = nullptr;
+
+    Matkul.Old = oldMatkul;
+    Matkul.New = newMatkul;
+
     adrChild C = nullptr;
     adrChild CNew = nullptr;
 
-    findJurusan(L, oldJurusan, POld);
-    findJurusan(L, newJurusan, PNew);
+    findJurusan(L, oldJurusan, P.Old);
+    findJurusan(L, newJurusan, P.New);
 
-    if (POld == nullptr) {
+    if (P.Old == nullptr) {
         cout << "Jurusan asal tidak ditemukan!" << endl;
-    } else if (PNew == nullptr) {
+    } else if (P.New == nullptr) {
         cout << "Jurusan tujuan tidak ditemukan!" << endl;
     } else {
-        findMatkul(POld, oldMatkul, C);
+        findMatkul(P.Old, Matkul.Old, C);
 
         if (C == nullptr) {
             cout << "Mata kuliah asal tidak ditemukan!" << endl;
         } else {
-            findMatkul(PNew, newMatkul, CNew);
+            findMatkul(P.New, Matkul.New, CNew);
 
             if (CNew != nullptr) {
                 cout << "Mata kuliah sudah ada di jurusan tujuan!" << endl;
             } else {
                 // Lepaskan Child dari Parent lama
-                if (C == POld->firstChild) {
-                    POld->firstChild = C->next;
+                if (C == P.Old->firstChild) {
+                    P.Old->firstChild = C->next;
                 } else {
-                    adrChild Q = POld->firstChild;
+                    adrChild Q = P.Old->firstChild;
 
                     while (Q->next != C) {
                         Q = Q->next;
@@ -463,14 +563,14 @@ void editRelasi(ListParent &L,
                 }
 
                 // Ubah nama mata kuliah
-                C->namaMatkul = newMatkul;
+                C->namaMatkul = Matkul.New;
                 C->next = nullptr;
 
                 // Masukkan Child ke Parent baru
-                if (PNew->firstChild == nullptr) {
-                    PNew->firstChild = C;
+                if (P.New->firstChild == nullptr) {
+                    P.New->firstChild = C;
                 } else {
-                    adrChild Q = PNew->firstChild;
+                    adrChild Q = P.New->firstChild;
 
                     while (Q->next != nullptr) {
                         Q = Q->next;

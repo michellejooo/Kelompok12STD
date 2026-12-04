@@ -1,3 +1,4 @@
+
 #ifndef FAKULTAS_H
 #define FAKULTAS_H
 
@@ -24,6 +25,17 @@ struct Parent {
 
 struct ListParent {
     adrParent first;
+};
+
+// Untuk Edit Relasi
+struct DataJurusan {
+    adrParent Old;
+    adrParent New;
+};
+
+struct DataMatkul {
+    string Old;
+    string New;
 };
 
 // Inisialisasi
@@ -55,6 +67,9 @@ int countChildFromParent(ListParent L, string jurusan);
 int countParentFromChild(ListParent L, string matkul);
 int countMatkulNoParent(ListParent L);
 int countJurusanNoChild(ListParent L);
+
+// Statistik
+void showStatistik(ListParent L);
 
 // Edit Relasi
 void editRelasi(ListParent &L,
